@@ -1,961 +1,2027 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth bg-[#05070E]">
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-[#010307]">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/jpeg" href="logo.jpg" />
+        <title>
+            Metin2 Mix PRO - Next-Gen Esports Matchmaking & Mix Tournaments
+        </title>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <title>Metin2 Mix PRO - Next-Gen Esports Matchmaking & Ranked Engine</title>
+        <meta
+            name="description"
+            content="Turn your Metin2 server into an esports powerhouse. Automated MMR matchmaking, real-time mix tournaments, dynamic brackets, spectator bets, and live vector HD profile cards."
+        />
+        <meta
+            property="og:title"
+            content="⚔️ Metin2 Mix PRO - The Ultimate Competitive Discord Suite"
+        />
+        <meta
+            property="og:description"
+            content="Automated ranked queues, mix tournaments, live brackets, balanced MMR, and live-rendered cards."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://metinmixpro.xyz" />
+        <meta property="og:image" content="https://metinmixpro.xyz/logo.jpg" />
+        <meta name="theme-color" content="#6366F1" />
 
-    <meta name="description" content="Deploy automated PvP matchmaking queues on Discord with mathematical MMR balancing, interactive lobby control panels, mirrored drafts, and live HD PNG profile cards.">
-    <meta property="og:title" content="⚔️ Metin2 Mix PRO — Competitive Matchmaking & Ranked Suite">
-    <meta property="og:description" content="Interactive configuration panels, fair Elo mathematics, sub-second voice dispatch, and live Pillow-rendered profile cards.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://metinmixpro.xyz">
-    <meta property="og:image" content="https://metinmixpro.xyz/logo.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="⚔️ Metin2 Mix PRO — Competitive Discord Suite">
-    <meta name="twitter:description" content="Automated PvP matchmaking, mathematical Elo engine, and customized Discord profile cards for Metin2 communities.">
-    <meta name="twitter:image" content="https://metinmixpro.xyz/logo.jpg">
-    <meta name="theme-color" content="#6366F1">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        />
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+                            mono: ['"JetBrains Mono"', "monospace"],
+                        },
+                        colors: {
+                            brand: {
+                                400: "#818CF8",
+                                500: "#6366F1",
+                                600: "#4F46E5",
+                                700: "#4338CA",
+                            },
+                        },
                     },
-                    colors: {
-                        brand: {
-                            50: '#EEF2FF',
-                            400: '#818CF8',
-                            500: '#6366F1',
-                            600: '#4F46E5',
-                            700: '#4338CA',
-                        }
-                    }
-                }
+                },
+            };
+        </script>
+
+        <style>
+            body {
+                background-color: #010307;
+                background-image:
+                    radial-gradient(
+                        at 10% 10%,
+                        rgba(99, 102, 241, 0.18) 0px,
+                        transparent 45%
+                    ),
+                    radial-gradient(
+                        at 90% 15%,
+                        rgba(217, 70, 239, 0.15) 0px,
+                        transparent 45%
+                    ),
+                    radial-gradient(
+                        at 50% 85%,
+                        rgba(14, 165, 233, 0.1) 0px,
+                        transparent 55%
+                    );
+                background-attachment: fixed;
             }
-        }
-    </script>
 
-    <style>
-        .grid-pattern {
-            background-size: 36px 36px;
-            background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 70%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 70%, transparent 100%);
-        }
+            .grid-pattern {
+                background-size: 40px 40px;
+                background-image:
+                    linear-gradient(
+                        to right,
+                        rgba(255, 255, 255, 0.03) 1px,
+                        transparent 1px
+                    ),
+                    linear-gradient(
+                        to bottom,
+                        rgba(255, 255, 255, 0.03) 1px,
+                        transparent 1px
+                    );
+                mask-image: radial-gradient(
+                    ellipse 85% 65% at 50% 10%,
+                    #000 65%,
+                    transparent 100%
+                );
+                -webkit-mask-image: radial-gradient(
+                    ellipse 85% 65% at 50% 10%,
+                    #000 65%,
+                    transparent 100%
+                );
+            }
 
-        .glass-card {
-            background: linear-gradient(180deg, rgba(17, 24, 39, 0.75) 0%, rgba(9, 14, 26, 0.85) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
+            .glass-panel {
+                background: linear-gradient(
+                    145deg,
+                    rgba(15, 23, 42, 0.5) 0%,
+                    rgba(5, 8, 19, 0.8) 100%
+                );
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+            }
 
-        .glass-card-hover {
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-card-hover:hover {
-            transform: translateY(-3px);
-            border-color: rgba(99, 102, 241, 0.35);
-            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 35px -8px rgba(99, 102, 241, 0.2);
-        }
+            .glass-card-hover {
+                transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .glass-card-hover:hover {
+                transform: translateY(-4px);
+                border-color: rgba(99, 102, 241, 0.4);
+                box-shadow:
+                    0 20px 40px -10px rgba(0, 0, 0, 0.7),
+                    0 0 30px -5px rgba(99, 102, 241, 0.25);
+            }
 
-        .d-mention {
-            background-color: rgba(99, 102, 241, 0.2);
-            color: #C7D2FE;
-            padding: 1px 7px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
+            .gradient-border-card {
+                position: relative;
+                background: linear-gradient(
+                    180deg,
+                    rgba(11, 17, 33, 0.92) 0%,
+                    rgba(4, 7, 15, 0.98) 100%
+                );
+                border-radius: 1.5rem;
+            }
+            .gradient-border-card::before {
+                content: "";
+                position: absolute;
+                inset: -1px;
+                border-radius: inherit;
+                padding: 1.5px;
+                background: linear-gradient(
+                    135deg,
+                    rgba(99, 102, 241, 0.7),
+                    rgba(217, 70, 239, 0.5),
+                    rgba(255, 255, 255, 0.08)
+                );
+                -webkit-mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                pointer-events: none;
+            }
 
-        .d-badge {
-            background-color: #0A0F1D;
-            color: #E2E8F0;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
+            .d-badge {
+                background-color: #060913;
+                color: #e2e8f0;
+                padding: 3px 8px;
+                border-radius: 6px;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
 
-        .neon-glow {
-            box-shadow: 0 0 50px -10px rgba(99, 102, 241, 0.35);
-        }
+            .theme-btn.active {
+                border-color: #6366f1;
+                background-color: rgba(99, 102, 241, 0.2);
+                color: #ffffff;
+                box-shadow: 0 0 25px rgba(99, 102, 241, 0.35);
+            }
 
-        @keyframes pulse-slow {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.05); }
-        }
+            .cmd-tab.active {
+                background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+                color: #ffffff;
+                box-shadow: 0 0 25px rgba(79, 70, 229, 0.45);
+            }
 
-        .ambient-orb {
-            animation: pulse-slow 8s ease-in-out infinite;
-        }
+            .barcode-line {
+                background: currentColor;
+                height: 22px;
+                display: inline-block;
+                margin-right: 2px;
+            }
+        </style>
+    </head>
 
-        .theme-btn.active {
-            border-color: #6366F1;
-            background-color: rgba(99, 102, 241, 0.25);
-            color: #FFFFFF;
-        }
+    <body
+        class="text-slate-300 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200"
+    >
+        <div
+            class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[650px] pointer-events-none -z-10 overflow-hidden"
+        >
+            <div
+                class="absolute -top-32 left-1/4 w-[650px] h-[400px] bg-indigo-600/20 blur-[150px] rounded-full"
+            ></div>
+            <div
+                class="absolute -top-20 right-1/4 w-[550px] h-[350px] bg-fuchsia-600/15 blur-[150px] rounded-full"
+            ></div>
+        </div>
 
-        .cmd-tab.active {
-            background-color: #4F46E5;
-            color: #FFFFFF;
-        }
-    </style>
-</head>
-
-<body class="text-slate-300 font-sans antialiased bg-[#05070E] selection:bg-indigo-500/30 selection:text-indigo-200">
-
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[550px] pointer-events-none -z-10 overflow-hidden">
-        <div class="ambient-orb absolute -top-40 left-1/2 -translate-x-1/2 w-[750px] h-[440px] bg-gradient-to-tr from-indigo-600/25 via-purple-600/25 to-pink-600/15 blur-[140px] rounded-full"></div>
-    </div>
-
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#05070E]/85 border-b border-white/[0.06]">
-        <nav class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
-            <a href="#" class="flex items-center gap-3">
-                <img src="logo.jpg" alt="Logo" width="32" height="32" class="w-8 h-8 rounded-lg object-cover ring-1 ring-white/10 shadow-sm" loading="eager" decoding="async">
-                <span class="text-base font-extrabold tracking-tight text-white flex items-center gap-1.5">
-                    Metin2 Mix <span class="text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-1.5 py-0.5 rounded text-xs font-mono">PRO</span>
-                </span>
-            </a>
-
-            <div class="hidden md:flex items-center gap-7 text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                <a href="#mmr-engine" class="hover:text-white transition">Competitive Engine</a>
-                <a href="#flow" class="hover:text-white transition">Match Lifecycle</a>
-                <a href="#commands" class="hover:text-white transition">Commands</a>
-                <a href="#ranked" class="hover:text-white transition">Card Sandbox</a>
-                <a href="#pricing" class="hover:text-white transition">Pricing</a>
-            </div>
-
-            <div class="flex items-center gap-2.5">
-                <button onclick="copyDiscordLink()" id="copy-btn" class="hidden sm:inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
-                    <i class="fa-solid fa-copy text-indigo-400"></i> <span id="copy-btn-text">Copy Discord</span>
-                </button>
-                <a href="https://discord.gg/emgX63dqFc" target="_blank" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-lg shadow-indigo-900/30">
-                    <i class="fa-brands fa-discord"></i> Join Discord
+        <header
+            class="sticky top-0 z-50 backdrop-blur-2xl bg-[#010307]/85 border-b border-white/[0.06]"
+        >
+            <nav
+                class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center"
+            >
+                <a href="#" class="flex items-center gap-3 group">
+                    <img
+                        src="logo.jpg"
+                        alt="Logo"
+                        width="32"
+                        height="32"
+                        class="w-8 h-8 rounded-lg object-cover ring-1 ring-white/10 group-hover:ring-indigo-500/50 transition shadow-sm"
+                    />
+                    <span
+                        class="text-base font-extrabold tracking-tight text-white flex items-center gap-2"
+                    >
+                        Metin2 Mix
+                        <span
+                            class="text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shadow-inner"
+                            >PRO</span
+                        >
+                    </span>
                 </a>
-            </div>
-        </nav>
-    </header>
 
-    <main class="relative">
-        <div class="absolute inset-0 grid-pattern pointer-events-none -z-10"></div>
-
-        <!-- Hero Section -->
-        <section class="max-w-5xl mx-auto px-6 pt-20 md:pt-28 pb-20 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-slate-300 text-xs font-medium mb-8">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Interactive Configuration Panels, Dynamic MMR Balancing & HD Card Assets</span>
-            </div>
-
-            <h1 class="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight mb-6 leading-[1.06]">
-                The complete PvP engine.<br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">
-                    Your rules. Any size. Zero lag.
-                </span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                Empower your private server with interactive lobby setup panels, competitive Elo matchmaking, automated anti-AFK voice dispatch, match archive lookups, and customizable high-res profile cards.
-            </p>
-
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16">
-                <a href="#pricing" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-4 rounded-xl font-bold text-sm shadow-xl shadow-indigo-950/60 transition flex items-center justify-center gap-2">
-                    Deploy on Your Server (€4.99) <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-                <a href="#commands" class="w-full sm:w-auto bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 px-8 py-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-terminal text-indigo-400"></i> Explore Commands
-                </a>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl glass-card max-w-4xl mx-auto text-left shadow-2xl">
-                <div class="p-3.5">
-                    <div class="text-xl sm:text-2xl font-black text-white font-mono">&lt; 1 sec</div>
-                    <div class="text-xs text-slate-400 mt-0.5 font-medium">Cadenced voice dispatch</div>
+                <div
+                    class="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-400 uppercase tracking-wider"
+                >
+                    <a href="#features" class="hover:text-white transition"
+                        >Features</a
+                    >
+                    <a
+                        href="#tournaments"
+                        class="hover:text-amber-400 transition flex items-center gap-1.5"
+                        ><i class="fa-solid fa-trophy text-[10px]"></i>
+                        Tournaments</a
+                    >
+                    <a href="#mmr-engine" class="hover:text-white transition"
+                        >Ranked MMR</a
+                    >
+                    <a href="#commands" class="hover:text-white transition"
+                        >Commands</a
+                    >
+                    <a href="#sandbox" class="hover:text-white transition"
+                        >Live Cards</a
+                    >
+                    <a href="#testimonials" class="hover:text-white transition"
+                        >Reviews</a
+                    >
+                    <a href="#pricing" class="hover:text-white transition"
+                        >Pricing</a
+                    >
                 </div>
-                <div class="p-3.5 border-l border-white/[0.06]">
-                    <div class="text-xl sm:text-2xl font-black text-indigo-400 font-mono">Any Size</div>
-                    <div class="text-xs text-slate-400 mt-0.5 font-medium">Interactive Panel UI</div>
-                </div>
-                <div class="p-3.5 border-l border-white/[0.06]">
-                    <div class="text-xl sm:text-2xl font-black text-emerald-400 font-mono">Fair Play</div>
-                    <div class="text-xs text-slate-400 mt-0.5 font-medium">Parity, Captain & MVP</div>
-                </div>
-                <div class="p-3.5 border-l border-white/[0.06]">
-                    <div class="text-xl sm:text-2xl font-black text-amber-400 font-mono">Anti-AFK</div>
-                    <div class="text-xs text-slate-400 mt-0.5 font-medium">Auto-jail dodge penalties</div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Competitive Engine Section -->
-        <section id="mmr-engine" class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest block mb-2">Esports-Grade Experience</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Turn Casual PvP Into an Addictive Esports Scene</h2>
-                <p class="text-slate-400 mt-2 text-sm sm:text-base">A balanced, rewarding competitive ecosystem designed to boost daily server retention and motivate your players to grind 24/7.</p>
-            </div>
+                <div class="flex items-center gap-3">
+                    <button
+                        onclick="copyDiscordLink()"
+                        id="copy-btn"
+                        class="hidden sm:inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition"
+                    >
+                        <i class="fa-solid fa-copy text-indigo-400"></i>
+                        <span id="copy-btn-text">Copy Discord</span>
+                    </button>
+                    <a
+                        href="https://discord.gg/emgX63dqFc"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-lg shadow-indigo-900/40"
+                    >
+                        <i class="fa-brands fa-discord"></i> Get Started
+                    </a>
+                </div>
+            </nav>
+        </header>
 
-            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Left: Why Players & Owners Love It -->
-                <div class="lg:col-span-7 glass-card p-8 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-4">
-                            <i class="fa-solid fa-bolt text-indigo-400"></i> Engineered for Maximum Player Retention
+        <main class="relative">
+            <div
+                class="absolute inset-0 grid-pattern pointer-events-none -z-10"
+            ></div>
+
+            <section
+                class="max-w-5xl mx-auto px-6 pt-20 md:pt-28 pb-20 text-center"
+            >
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium mb-8 shadow-inner"
+                >
+                    <span
+                        class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+                    ></span>
+                    <span
+                        >The complete competitive PvP framework for
+                        Discord</span
+                    >
+                </div>
+
+                <h1
+                    class="text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight mb-6 leading-[1.08]"
+                >
+                    Turn your PvP scene into an <br class="hidden sm:inline" />
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-fuchsia-300 to-pink-400"
+                    >
+                        addictive esports ecosystem.
+                    </span>
+                </h1>
+
+                <p
+                    class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed"
+                >
+                    Automate balanced 5v5 mix matches, launch real-time
+                    tournaments with snake-drafted teams, sync 8 competitive
+                    divisions, and let players flaunt dynamic HD vector profile
+                    cards.
+                </p>
+
+                <div
+                    class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-16"
+                >
+                    <a
+                        href="#pricing"
+                        class="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white px-8 py-4 rounded-xl font-bold text-sm shadow-xl shadow-indigo-950/70 transition flex items-center justify-center gap-2"
+                    >
+                        Deploy on Your Server (€4.99/m)
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a
+                        href="#tournaments"
+                        class="w-full sm:w-auto bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-200 px-8 py-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-trophy text-amber-400"></i>
+                        Explore Mix Tournaments
+                    </a>
+                </div>
+
+                <div
+                    class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl glass-panel max-w-4xl mx-auto text-left shadow-2xl"
+                >
+                    <div class="p-3.5">
+                        <div
+                            class="text-xl sm:text-2xl font-black text-white font-mono"
+                        >
+                            &lt; 1 sec
                         </div>
-                        <h3 class="text-2xl font-black text-white mb-3">Fair Matches. Constant Progression. Zero Drama.</h3>
-                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-                            No more stacked lobbies or imbalanced fights ruining player morale. Metin2 Mix PRO dynamically mirrors character classes, evaluates player pedigree, and creates fierce, neck-and-neck showdowns.
-                        </p>
-
-                        <!-- Feature highlights -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            <div class="bg-indigo-950/20 border border-indigo-500/20 p-3.5 rounded-xl">
-                                <span class="font-bold text-indigo-300 flex items-center gap-1.5 mb-1 text-sm">
-                                    <i class="fa-solid fa-scale-balanced text-indigo-400"></i> Intelligent Parity
-                                </span>
-                                <p class="text-slate-400 text-[11px] leading-relaxed">Matches are balanced by MMR and mirrored by class (Warrior vs Warrior, Sura vs Sura) for pure skill expression.</p>
-                            </div>
-
-                            <div class="bg-emerald-950/20 border border-emerald-500/20 p-3.5 rounded-xl">
-                                <span class="font-bold text-emerald-300 flex items-center gap-1.5 mb-1 text-sm">
-                                    <i class="fa-solid fa-medal text-emerald-400"></i> Instant Discord Roles
-                                </span>
-                                <p class="text-slate-400 text-[11px] leading-relaxed">Climbing from Iron to Master instantly promotes players and reassigns prestigious colored Discord roles.</p>
-                            </div>
-
-                            <div class="bg-amber-950/20 border border-amber-500/20 p-3.5 rounded-xl">
-                                <span class="font-bold text-amber-300 flex items-center gap-1.5 mb-1 text-sm">
-                                    <i class="fa-solid fa-crown text-amber-400"></i> Captain & MVP Pride
-                                </span>
-                                <p class="text-slate-400 text-[11px] leading-relaxed">Peer-voted MVPs and victorious draft callers earn prestige bonuses and boosted Arena Coins.</p>
-                            </div>
-
-                            <div class="bg-rose-950/20 border border-rose-500/20 p-3.5 rounded-xl">
-                                <span class="font-bold text-rose-300 flex items-center gap-1.5 mb-1 text-sm">
-                                    <i class="fa-solid fa-shield-halved text-rose-400"></i> Anti-Toxicity & Loss Guard
-                                </span>
-                                <p class="text-slate-400 text-[11px] leading-relaxed">Controlled loss clamping prevents unfair streaks, while queue dodgers receive automatic timeout jails.</p>
-                            </div>
+                        <div class="text-xs text-slate-400 mt-0.5 font-medium">
+                            Automatic Voice Teleport
                         </div>
                     </div>
-
-                    <div class="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-300">
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 100% Automated</span>
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-check text-indigo-400"></i> Live Standings Sync</span>
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Seasonal Resets</span>
+                    <div class="p-3.5 border-l border-white/[0.06]">
+                        <div
+                            class="text-xl sm:text-2xl font-black text-indigo-400 font-mono"
+                        >
+                            Mix Teams
+                        </div>
+                        <div class="text-xs text-slate-400 mt-0.5 font-medium">
+                            Auto-Balanced Tournaments
+                        </div>
                     </div>
-                </div>
-
-                <!-- Right: Tier Divisions Ladder -->
-                <div class="lg:col-span-5 glass-card p-8 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
-                            <i class="fa-solid fa-ranking-star text-amber-400"></i> 8 Competitive Tier Divisions
-                        </h3>
-                        <p class="text-slate-400 text-xs mb-5">Seamless Discord role sync rewards your most dedicated PvP warriors:</p>
-
-                        <div class="space-y-2 text-xs font-mono">
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-rose-500/30">
-                                <span class="text-rose-400 font-bold">👑 MASTER</span>
-                                <span class="d-badge text-rose-300">2200+ MMR</span>
-                            </div>
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-cyan-500/30">
-                                <span class="text-cyan-400 font-bold">💎 DIAMOND</span>
-                                <span class="d-badge text-cyan-300">2000+ MMR</span>
-                            </div>
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-emerald-500/30">
-                                <span class="text-emerald-400 font-bold">🟢 EMERALD</span>
-                                <span class="d-badge text-emerald-300">1800+ MMR</span>
-                            </div>
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-sky-500/30">
-                                <span class="text-sky-400 font-bold">💠 PLATINUM</span>
-                                <span class="d-badge text-sky-300">1600+ MMR</span>
-                            </div>
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-amber-500/30">
-                                <span class="text-amber-400 font-bold">🥇 GOLD</span>
-                                <span class="d-badge text-amber-300">1400+ MMR</span>
-                            </div>
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-slate-400/30">
-                                <span class="text-slate-300 font-bold">🥈 SILVER</span>
-                                <span class="d-badge text-slate-300">1200+ MMR</span>
-                            </div>
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-amber-800/30">
-                                <span class="text-amber-600 font-bold">🥉 BRONZE</span>
-                                <span class="d-badge text-amber-600">1100+ MMR</span>
-                            </div>
-                            <div class="flex justify-between items-center bg-[#0B101E] p-2.5 rounded-xl border border-slate-600/30">
-                                <span class="text-slate-400 font-bold">⚙️ IRON</span>
-                                <span class="d-badge text-slate-400">1000 MMR</span>
-                            </div>
+                    <div class="p-3.5 border-l border-white/[0.06]">
+                        <div
+                            class="text-xl sm:text-2xl font-black text-emerald-400 font-mono"
+                        >
+                            Fair Play
+                        </div>
+                        <div class="text-xs text-slate-400 mt-0.5 font-medium">
+                            Class-Mirrored MMR Engine
+                        </div>
+                    </div>
+                    <div class="p-3.5 border-l border-white/[0.06]">
+                        <div
+                            class="text-xl sm:text-2xl font-black text-amber-400 font-mono"
+                        >
+                            Vector HD
+                        </div>
+                        <div class="text-xs text-slate-400 mt-0.5 font-medium">
+                            Instant Dynamic PNG Cards
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Match Lifecycle Section -->
-        <section id="flow" class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest block mb-2">Automated Execution</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">The 3-Step Match Pipeline</h2>
-                <p class="text-slate-400 mt-2 text-sm sm:text-base">Queues launch, validate rosters, balance teams, dispatch vocals, and record stats with zero friction.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-                <!-- Step 1 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">Phase 01 • Setup</span>
-                            <span class="d-badge text-[10px]">Ephemeral Panel</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Interactive configuration</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed mb-5">
-                            Staff triggers <code class="text-indigo-300 font-mono">/mix</code> or <code class="text-indigo-300 font-mono">/ranked</code> to open an ephemeral control panel with real-time class quotas and ready-check toggles.
-                        </p>
-
-                        <div class="bg-[#0B101E] p-4 rounded-xl border border-white/[0.06] space-y-3 text-xs shadow-inner">
-                            <div class="border-l-2 border-rose-500 pl-3 py-1 space-y-1">
-                                <div class="text-[10px] text-slate-400 flex items-center gap-1.5 font-semibold">
-                                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span> Live Arena Controls
-                                </div>
-                                <div class="font-bold text-white text-xs flex items-center gap-1">
-                                    ⚙️ Mix Configuration Panel
-                                </div>
-                                <div class="text-[11px] text-slate-300 space-y-0.5 pt-1">
-                                    <p>Mode: <span class="text-rose-400 font-semibold">🎲 Automatic Ranked</span></p>
-                                    <p>Type: <strong class="text-white">Body</strong> | Size: <strong class="text-emerald-400">5v5</strong></p>
-                                    <p>Ready Check: <span class="text-emerald-400 font-mono text-[10px]">ENABLED</span></p>
-                                </div>
-                                <div class="pt-2 text-[10px] text-slate-300 space-y-1 border-t border-white/[0.05]">
-                                    <div class="flex justify-between items-center">
-                                        <span class="flex items-center gap-1.5"><img src="emojis/warrior.png" class="w-3.5 h-3.5 object-contain" alt="Warrior"> Warrior:</span>
-                                        <strong>1 / 1</strong>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <span class="flex items-center gap-1.5"><img src="emojis/sura.png" class="w-3.5 h-3.5 object-contain" alt="Sura"> Sura:</span>
-                                        <strong>1 / 1</strong>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <span class="flex items-center gap-1.5"><img src="emojis/ninja.png" class="w-3.5 h-3.5 object-contain" alt="Ninja"> Ninja:</span>
-                                        <strong>1 / 1</strong>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <span class="flex items-center gap-1.5"><img src="emojis/dragon.png" class="w-3.5 h-3.5 object-contain" alt="Dragon"> Dragon:</span>
-                                        <strong>1 / 1</strong>
-                                    </div>
-                                    <div class="flex justify-between items-center">
-                                        <span class="flex items-center gap-1.5"><img src="emojis/lycan.png" class="w-3.5 h-3.5 object-contain" alt="Lycan"> Lycan:</span>
-                                        <strong>1 / 1</strong>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-1.5 pt-1 text-[10px] font-bold font-mono">
-                                <span class="bg-[#1E293B] text-slate-200 text-center py-1 rounded border border-white/10">BODY / MENTAL</span>
-                                <span class="bg-[#1E293B] text-slate-200 text-center py-1 rounded border border-white/10">🐺 TOGGLE LYCAN</span>
-                                <span class="bg-emerald-900/60 text-emerald-200 text-center py-1 rounded border border-emerald-500/30">READY: ON</span>
-                                <span class="bg-indigo-600 text-white text-center py-1 rounded shadow">🚀 LAUNCH</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-white/[0.06] text-[11px] text-slate-400">
-                        ⚡ Granular quota adjustment per character class (<code class="text-indigo-300 font-mono">+ / -</code>).
-                    </div>
-                </div>
-
-                <!-- Step 2 (Full 5v5 Mirrored Rosters with class icons) -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-mono font-bold text-purple-400 uppercase tracking-widest">Phase 02 • Routing</span>
-                            <span class="d-badge text-[10px]">Instant Dispatch</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">MMR balancing & voice routing</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed mb-5">
-                            Rosters are mirrored by class, balanced for fair average Elo, and automatically teleported into separate tactical voice rooms.
-                        </p>
-
-                        <div class="bg-[#0B101E] p-4 rounded-xl border border-white/[0.06] space-y-2 text-xs shadow-inner">
-                            <div class="font-bold text-white text-[11px] mb-1">⚔️ MATCH ACTIVE • 5v5 ROSTERS LOCKED</div>
-                            <div class="grid grid-cols-2 gap-2 text-[10px]">
-                                <!-- Team Blue -->
-                                <div class="bg-blue-950/30 border border-blue-500/20 p-2 rounded-lg space-y-1">
-                                    <span class="text-blue-300 font-bold block mb-1">🔵 BLUE (Avg: 1245)</span>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/warrior.png" class="w-3.5 h-3.5 object-contain" alt="Warrior"><span class="d-mention">@Volg</span> 👑</p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/sura.png" class="w-3.5 h-3.5 object-contain" alt="Sura"><span class="d-mention">@Player1</span></p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/ninja.png" class="w-3.5 h-3.5 object-contain" alt="Ninja"><span class="d-mention">@Player2</span></p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/dragon.png" class="w-3.5 h-3.5 object-contain" alt="Shaman"><span class="d-mention">@Player3</span></p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/lycan.png" class="w-3.5 h-3.5 object-contain" alt="Lycan"><span class="d-mention">@Player4</span></p>
-                                </div>
-                                <!-- Team Red -->
-                                <div class="bg-red-950/30 border border-red-500/20 p-2 rounded-lg space-y-1">
-                                    <span class="text-red-300 font-bold block mb-1">🔴 RED (Avg: 1240)</span>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/warrior.png" class="w-3.5 h-3.5 object-contain" alt="Warrior"><span class="d-mention">@Fuschia</span> 👑</p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/sura.png" class="w-3.5 h-3.5 object-contain" alt="Sura"><span class="d-mention">@Player5</span></p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/ninja.png" class="w-3.5 h-3.5 object-contain" alt="Ninja"><span class="d-mention">@Player6</span></p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/healer.png" class="w-3.5 h-3.5 object-contain" alt="Shaman"><span class="d-mention">@Player7</span></p>
-                                    <p class="flex items-center gap-1.5"><img src="emojis/lycan.png" class="w-3.5 h-3.5 object-contain" alt="Lycan"><span class="d-mention">@Player8</span></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-white/[0.06] text-[11px] text-slate-400">
-                        🔄 Seamless emergency hot-swaps via <code class="text-purple-300 font-mono">/sub @old @new</code>.
-                    </div>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="glass-card glass-card-hover p-6 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">Phase 03 • Resolution</span>
-                            <span class="d-badge text-[10px]">Archival & MVP</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Outcome, ratings & archives</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed mb-5">
-                            One click resolves the match, assigns sequential IDs (<code class="d-badge text-[10px]">#0001</code>), updates the live leaderboard, and enables MVP elections.
-                        </p>
-
-                        <div class="bg-[#0B101E] p-4 rounded-xl border border-white/[0.06] space-y-2 text-xs shadow-inner">
-                            <div class="font-bold text-emerald-400 text-[11px]">🏁 BLUE VICTORY • MATCH #0042</div>
-                            <div class="space-y-1 text-[10px] text-slate-300 pt-1">
-                                <p>&gt; <span class="d-mention">@Volg</span> • <span class="d-badge">1245 ➔ 1271</span> <span class="text-emerald-400 font-bold">(+26)</span> 👑 🏆</p>
-                                <p class="text-slate-400">&gt; <span class="d-mention">@Fuschia</span> • <span class="d-badge">1240 ➔ 1222</span> <span class="text-rose-400 font-bold">(-18)</span> 👑</p>
-                            </div>
-                            <div class="pt-1.5 border-t border-white/[0.06] text-[10px] text-amber-300">
-                                🏆 <span class="d-mention">@Volg</span> voted MVP (+5 MMR bonus)
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-white/[0.06] text-[11px] text-slate-400">
-                        📊 Full match breakdown permanently reviewable via <code class="text-emerald-300 font-mono">/match 0042</code>.
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Commands Matrix Section -->
-        <section id="commands" class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-mono font-bold text-pink-400 uppercase tracking-widest block mb-2">Command Matrix</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Full Command Ecosystem</h2>
-                <p class="text-slate-400 mt-2 text-sm sm:text-base">Comprehensive slash command suite for players, captains, and server moderators.</p>
-            </div>
-
-            <!-- Search & Filters -->
-            <div class="max-w-md mx-auto mb-8 relative">
-                <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-                <input type="text" id="cmd-search" placeholder="Search commands (e.g. /match, /share, /shop)..." onkeyup="filterCommands()" class="w-full bg-[#0A0F1D] border border-white/[0.08] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500 transition">
-            </div>
-
-            <!-- Tabs -->
-            <div class="flex flex-wrap justify-center gap-2 mb-8">
-                <button onclick="showCmdCategory('matchmaking')" id="tab-matchmaking" class="cmd-tab active px-4 py-2 rounded-xl text-xs font-bold transition glass-card">
-                    ⚔️ Matchmaking & Mix
-                </button>
-                <button onclick="showCmdCategory('competitive')" id="tab-competitive" class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-card">
-                    🏆 Ranked & Records
-                </button>
-                <button onclick="showCmdCategory('economy')" id="tab-economy" class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-card">
-                    🪙 Shop & Economy
-                </button>
-                <button onclick="showCmdCategory('modes')" id="tab-modes" class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-card">
-                    🎲 Mini-Games & Modes
-                </button>
-                <button onclick="showCmdCategory('staff')" id="tab-staff" class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-card">
-                    🛡️ Admin & Moderation
-                </button>
-            </div>
-
-            <!-- Command Table Container -->
-            <div class="glass-card rounded-2xl p-6 shadow-2xl">
-                <!-- 1. Matchmaking -->
-                <div id="cat-matchmaking" class="cmd-category space-y-3">
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/mix & /ranked</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">
-                            Deploys the interactive <strong>Mix Configuration Panel</strong>: team sizes (<code class="d-badge text-[10px]">Size - / +</code>), custom class quotas (<code class="d-badge text-[10px]">+ / -</code>), <code class="d-badge text-[10px]">Body / Mental</code>, <code class="d-badge text-[10px]">Lycan Support</code>, and <code class="d-badge text-[10px]">Ready Check</code>.
-                        </div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Host / Staff</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/mixpick & /rankedpick</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Opens a draft match where the two highest MMR players of the same class are assigned as mirrored captains.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Host / Staff</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/sub @old @new</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Hot-swaps an AFK or disconnected combatant mid-match and instantly dispatches the replacement player to voice.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Captains / Staff</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/cancel</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Aborts the active match without MMR loss and moves all players back to the central waiting room.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge text-rose-400">Staff Only</span></div>
-                    </div>
-                </div>
-
-                <!-- 2. Competitive -->
-                <div id="cat-competitive" class="cmd-category space-y-3 hidden">
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-amber-400 text-sm">/profile [@member]</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Displays competitive card embed with live MMR, Peak rating, winrate bars, streak milestones, and seasonal achievements.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-pink-400 text-sm">/share [theme]</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">💎 Generates and sends a downloadable HD PNG profile card rendered via Pillow with true avatar scaling and custom theme styling.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge text-pink-300">Premium</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/match &lt;id&gt;</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Inspects the permanent match archive report by 4-digit sequential ID (<code class="d-badge text-[10px]">#0001</code>) with duration, compositions, MVP, and deltas.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/leaderboard</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Refreshes the live synchronized competitive standings leaderboard showing Top 20 players, winrates, and main roles.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/compare @user1 @user2</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Head-to-head competitive statistical comparison matrix between two players with live Elo differentials.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/topclass & /history</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Displays highest-ranked players by class (Warrior, Sura, Ninja, Shaman, Lycan) or inspects your last 5 match logs.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
-                    </div>
-                </div>
-
-                <!-- 3. Economy -->
-                <div id="cat-economy" class="cmd-category space-y-3 hidden">
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-emerald-400 text-sm">/shop</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Opens the interactive arena cosmetics boutique to purchase custom /share card themes and collectible profile badges.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-emerald-400 text-sm">/daily</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Claims daily allowance (+50 Coins base, +100 Coins for Server Nitro Boosters). 24-hour cooldown timer.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
-                    </div>
-                </div>
-
-                <!-- 4. Modes -->
-                <div id="cat-modes" class="cmd-category space-y-3 hidden">
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-pink-400 text-sm">/impostor</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">💎 Spawns an Impostor mode match where secret traitors receive DM instructions to quietly sabotage their squad.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge text-pink-300">Premium</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-pink-400 text-sm">/chaos</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">💎 Spawns a Chaos mode match where player classes are completely randomized right before launch.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge text-pink-300">Premium</span></div>
-                    </div>
-                </div>
-
-                <!-- 5. Staff -->
-                <div id="cat-staff" class="cmd-category space-y-3 hidden">
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-rose-400 text-sm">/jail @member [hours] [reason]</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Bans a toxic player or queue dodger from matchmaking. Logs infraction details to sanctions history.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge text-rose-400">Admin</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-rose-400 text-sm">/season end</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Concludes current competitive season, archives podium champions to history, and executes soft MMR reset.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge text-rose-400">Admin</span></div>
-                    </div>
-                    <div class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
-                        <div class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm">/setup</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Automated interactive setup wizard for voice categories, waiting rooms, and audit log channels.</div>
-                        <div class="md:col-span-3 text-right"><span class="d-badge text-indigo-400">Admin</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Ranked / Card Sandbox Section -->
-        <section id="ranked" class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-4">
-                        <i class="fa-solid fa-palette text-[10px]"></i> Interactive Theme Sandbox
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-5 leading-tight">
-                        Live Profile Card Rendering (/share)
+            <section
+                id="features"
+                class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]"
+            >
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span
+                        class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest block mb-2"
+                        >Engine Modules</span
+                    >
+                    <h2
+                        class="text-3xl sm:text-4xl font-black text-white tracking-tight"
+                    >
+                        Zero Lag. Zero Drama. Zero Staff Fatigue.
                     </h2>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        Test themes below to see how player avatars, ratings, badges, and server watermarks are composed via Pillow when executing <code class="text-indigo-300 font-mono">/share</code>.
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Built to handle high-frequency queue requests while
+                        maintaining strict competitive integrity.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div
+                        class="glass-panel glass-card-hover p-7 rounded-2xl flex flex-col justify-between"
+                    >
+                        <div>
+                            <div
+                                class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5 text-lg shadow-inner"
+                            >
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">
+                                Automated Mix Tournaments
+                            </h3>
+                            <p
+                                class="text-slate-400 text-xs sm:text-sm leading-relaxed"
+                            >
+                                Players queue individually. The engine
+                                distributes rosters using Snake-Elo balance,
+                                creates dynamic bracket rooms, and manages round
+                                progression.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-white/[0.06] text-xs text-amber-400 font-mono"
+                        >
+                            /tournament create (Premium)
+                        </div>
+                    </div>
+
+                    <div
+                        class="glass-panel glass-card-hover p-7 rounded-2xl flex flex-col justify-between"
+                    >
+                        <div>
+                            <div
+                                class="w-12 h-12 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center text-fuchsia-400 mb-5 text-lg shadow-inner"
+                            >
+                                <i class="fa-solid fa-ranking-star"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">
+                                Class-Mirrored Ranked MMR
+                            </h3>
+                            <p
+                                class="text-slate-400 text-xs sm:text-sm leading-relaxed"
+                            >
+                                Mathematical Elo system comparing balanced
+                                compositions with automated scaling for Match
+                                MVPs and Captain roles.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-white/[0.06] text-xs text-fuchsia-400 font-mono"
+                        >
+                            /ranked & /rankedpick
+                        </div>
+                    </div>
+
+                    <div
+                        class="glass-panel glass-card-hover p-7 rounded-2xl flex flex-col justify-between"
+                    >
+                        <div>
+                            <div
+                                class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 mb-5 text-lg shadow-inner"
+                            >
+                                <i class="fa-solid fa-dice"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">
+                                Impostor & Chaos Modes
+                            </h3>
+                            <p
+                                class="text-slate-400 text-xs sm:text-sm leading-relaxed"
+                            >
+                                Secret Saboteurs receive private DM directives
+                                to throw the match, while Chaos mode randomly
+                                randomizes all player setups at launch.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-white/[0.06] text-xs text-pink-400 font-mono"
+                        >
+                            /impostor & /chaos
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="tournaments"
+                class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]"
+            >
+                <div
+                    class="gradient-border-card p-8 sm:p-12 relative overflow-hidden shadow-2xl"
+                >
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-6 space-y-5">
+                            <span
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold font-mono"
+                            >
+                                <i class="fa-solid fa-crown text-amber-400"></i>
+                                TOURNAMENT ENGINE (PREMIUM)
+                            </span>
+                            <h2
+                                class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight"
+                            >
+                                Interactive Live Bracket System
+                            </h2>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Click on the bracket nodes to simulate round
+                                outcomes and watch real-time tournament
+                                progression.
+                            </p>
+
+                            <div class="space-y-3 text-xs text-slate-300">
+                                <div class="flex items-start gap-3">
+                                    <i
+                                        class="fa-solid fa-circle-check text-emerald-400 mt-0.5"
+                                    ></i>
+                                    <span
+                                        ><strong>Snake Elo Balancing:</strong>
+                                        Equalizes average team MMR to eliminate
+                                        stacked lobbies.</span
+                                    >
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i
+                                        class="fa-solid fa-circle-check text-emerald-400 mt-0.5"
+                                    ></i>
+                                    <span
+                                        ><strong>Automated Dynamic VCs:</strong>
+                                        Instantly spawns Blue/Red channels and
+                                        moves fighters.</span
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="pt-4">
+                                <button
+                                    onclick="resetBracketDemo()"
+                                    class="bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-2"
+                                >
+                                    <i class="fa-solid fa-rotate-right"></i>
+                                    Reset Bracket
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="lg:col-span-6 bg-[#050814] p-6 rounded-2xl border border-white/[0.08] shadow-2xl space-y-4"
+                        >
+                            <div
+                                class="flex justify-between items-center pb-3 border-b border-white/[0.06] text-xs"
+                            >
+                                <span
+                                    class="font-bold text-white flex items-center gap-2"
+                                >
+                                    <i
+                                        class="fa-solid fa-trophy text-amber-400"
+                                    ></i>
+                                    AUTUMN MIX CUP • 4 TEAMS BRACKET
+                                </span>
+                                <span
+                                    id="bracket-badge"
+                                    class="d-badge text-emerald-400"
+                                    >SEMI-FINALS LIVE</span
+                                >
+                            </div>
+
+                            <div
+                                class="bg-white/[0.02] border border-white/[0.05] p-3.5 rounded-xl space-y-2 text-xs"
+                            >
+                                <div
+                                    class="flex justify-between text-[11px] font-semibold text-slate-400"
+                                >
+                                    <span>Match #01 • Semi-Final A</span>
+                                    <span class="text-indigo-400"
+                                        >🔊 Voice 1 & 2</span
+                                    >
+                                </div>
+                                <div
+                                    onclick="pickWinner(1, 'A')"
+                                    id="m1-team-a"
+                                    class="cursor-pointer flex justify-between items-center p-2 rounded-lg bg-blue-950/40 border border-blue-500/30 hover:border-blue-400 transition"
+                                >
+                                    <span class="font-bold text-blue-300"
+                                        >🔵 Team A (1320 MMR)</span
+                                    >
+                                    <span
+                                        id="m1-status-a"
+                                        class="d-badge text-slate-300"
+                                        >Click to Win</span
+                                    >
+                                </div>
+                                <div
+                                    onclick="pickWinner(1, 'B')"
+                                    id="m1-team-b"
+                                    class="cursor-pointer flex justify-between items-center p-2 rounded-lg bg-red-950/40 border border-red-500/30 hover:border-red-400 transition"
+                                >
+                                    <span class="font-bold text-red-300"
+                                        >🔴 Team B (1315 MMR)</span
+                                    >
+                                    <span
+                                        id="m1-status-b"
+                                        class="d-badge text-slate-300"
+                                        >Click to Win</span
+                                    >
+                                </div>
+                            </div>
+
+                            <div
+                                class="bg-amber-500/[0.03] border border-amber-500/20 p-3.5 rounded-xl space-y-2 text-xs"
+                            >
+                                <div
+                                    class="flex justify-between text-[11px] font-semibold text-amber-400"
+                                >
+                                    <span>🏆 Grand Final (Match #02)</span>
+                                    <span
+                                        id="final-status-badge"
+                                        class="d-badge text-amber-300"
+                                        >WAITING FOR SEMI</span
+                                    >
+                                </div>
+                                <div
+                                    id="final-match-slot"
+                                    class="flex justify-between items-center p-2 rounded-lg bg-white/[0.03] border border-white/[0.05]"
+                                >
+                                    <span
+                                        id="final-t1-name"
+                                        class="text-slate-400"
+                                        >Team A / B</span
+                                    >
+                                    <span class="text-slate-500 text-[11px]"
+                                        >vs</span
+                                    >
+                                    <span class="text-slate-300 font-bold"
+                                        >🔵 Team C (1330 MMR)</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="mmr-engine"
+                class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]"
+            >
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                    <div
+                        class="lg:col-span-7 glass-panel p-8 rounded-2xl flex flex-col justify-between"
+                    >
+                        <div>
+                            <span
+                                class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest block mb-2"
+                                >Esports-Grade Architecture</span
+                            >
+                            <h3 class="text-2xl font-black text-white mb-3">
+                                8 Competitive Divisions with Discord Role Sync
+                            </h3>
+                            <p
+                                class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6"
+                            >
+                                Crossing a division threshold instantly updates
+                                and reorders member roles in Discord.
+                            </p>
+
+                            <div
+                                class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono"
+                            >
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-rose-500/30"
+                                >
+                                    <span class="text-rose-400 font-bold block"
+                                        >👑 MASTER</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >2200+ MMR</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-cyan-500/30"
+                                >
+                                    <span class="text-cyan-400 font-bold block"
+                                        >💎 DIAMOND</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >2000+ MMR</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-emerald-500/30"
+                                >
+                                    <span
+                                        class="text-emerald-400 font-bold block"
+                                        >🟢 EMERALD</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >1800+ MMR</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-sky-500/30"
+                                >
+                                    <span class="text-sky-400 font-bold block"
+                                        >💠 PLATINUM</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >1600+ MMR</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-amber-500/30"
+                                >
+                                    <span class="text-amber-400 font-bold block"
+                                        >🥇 GOLD</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >1400+ MMR</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-slate-400/30"
+                                >
+                                    <span class="text-slate-300 font-bold block"
+                                        >🥈 SILVER</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >1200+ MMR</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-amber-800/30"
+                                >
+                                    <span class="text-amber-600 font-bold block"
+                                        >🥉 BRONZE</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >1100+ MMR</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-2.5 rounded-xl border border-slate-600/30"
+                                >
+                                    <span class="text-slate-400 font-bold block"
+                                        >⚙️ IRON</span
+                                    >
+                                    <span class="text-[10px] text-slate-400"
+                                        >1000 MMR</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400"
+                        >
+                            <span
+                                ><i
+                                    class="fa-solid fa-check text-emerald-400 mr-1.5"
+                                ></i>
+                                Anti-Dodge Auto Jails</span
+                            >
+                            <span
+                                ><i
+                                    class="fa-solid fa-check text-indigo-400 mr-1.5"
+                                ></i>
+                                Seasonal Soft Resets</span
+                            >
+                            <span
+                                ><i
+                                    class="fa-solid fa-check text-amber-400 mr-1.5"
+                                ></i>
+                                MVP & Captain Bonuses</span
+                            >
+                        </div>
+                    </div>
+
+                    <div
+                        class="lg:col-span-5 glass-panel p-8 rounded-2xl flex flex-col justify-between"
+                    >
+                        <div>
+                            <span
+                                class="text-xs font-mono font-bold text-amber-400 uppercase tracking-widest block mb-2"
+                                >Integrated Economy</span
+                            >
+                            <h3 class="text-xl font-bold text-white mb-3">
+                                Arena Coins, Armory & Bets
+                            </h3>
+                            <p
+                                class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-5"
+                            >
+                                Dynamic betting odds calculated directly from
+                                team MMR differences. Players unlock themes,
+                                badges, and coin duels.
+                            </p>
+
+                            <div class="space-y-2.5 text-xs">
+                                <div
+                                    class="bg-[#060913] p-3 rounded-xl border border-white/[0.06] flex justify-between items-center"
+                                >
+                                    <span class="text-slate-300"
+                                        >🎁 Daily Allowance</span
+                                    >
+                                    <span class="d-badge text-amber-400"
+                                        >+50 à +100 Coins (/daily)</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-3 rounded-xl border border-white/[0.06] flex justify-between items-center"
+                                >
+                                    <span class="text-slate-300"
+                                        >🎲 Coin Dice Duels</span
+                                    >
+                                    <span class="d-badge text-emerald-400"
+                                        >1-100 Roll (/dice)</span
+                                    >
+                                </div>
+                                <div
+                                    class="bg-[#060913] p-3 rounded-xl border border-white/[0.06] flex justify-between items-center"
+                                >
+                                    <span class="text-slate-300"
+                                        >🏪 Weekly Rotating Shop</span
+                                    >
+                                    <span class="d-badge text-indigo-400"
+                                        >Themes & Badges (/shop)</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="mt-6 pt-4 border-t border-white/[0.06] text-xs text-slate-400"
+                        >
+                            💰 Complete closed economy that prevents inflation.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="commands"
+                class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]"
+            >
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span
+                        class="text-xs font-mono font-bold text-pink-400 uppercase tracking-widest block mb-2"
+                        >Command Matrix</span
+                    >
+                    <h2
+                        class="text-3xl sm:text-4xl font-black text-white tracking-tight"
+                    >
+                        Full Command Suite
+                    </h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Comprehensive slash command engine for players,
+                        tournament hosts, and server administrators.
+                    </p>
+                </div>
+
+                <div class="max-w-md mx-auto mb-8 relative">
+                    <i
+                        class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-xs"
+                    ></i>
+                    <input
+                        type="text"
+                        id="cmd-search"
+                        placeholder="Search command (e.g. /tournament, /ranked, /share)..."
+                        onkeyup="filterCommands()"
+                        class="w-full bg-[#060913] border border-white/[0.08] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500 transition"
+                    />
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    <button
+                        onclick="showCmdCategory('matchmaking')"
+                        id="tab-matchmaking"
+                        class="cmd-tab active px-4 py-2 rounded-xl text-xs font-bold transition glass-panel"
+                    >
+                        ⚔️ Matchmaking & Mix
+                    </button>
+                    <button
+                        onclick="showCmdCategory('tournaments')"
+                        id="tab-tournaments"
+                        class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-panel"
+                    >
+                        🏆 Mix Tournaments
+                    </button>
+                    <button
+                        onclick="showCmdCategory('competitive')"
+                        id="tab-competitive"
+                        class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-panel"
+                    >
+                        📊 Ranked & Stats
+                    </button>
+                    <button
+                        onclick="showCmdCategory('economy')"
+                        id="tab-economy"
+                        class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-panel"
+                    >
+                        🪙 Shop & Economy
+                    </button>
+                    <button
+                        onclick="showCmdCategory('staff')"
+                        id="tab-staff"
+                        class="cmd-tab px-4 py-2 rounded-xl text-xs font-bold transition glass-panel"
+                    >
+                        🛡️ Admin & Moderation
+                    </button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 shadow-2xl">
+                    <div id="cat-matchmaking" class="cmd-category space-y-3">
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm"
+                            >
+                                /mix & /ranked
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Deploys the interactive
+                                <strong>Mix Config Panel</strong>: size
+                                adjustment, class quotas, Lycan toggle, and
+                                ready check.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge">Host / Staff</span>
+                            </div>
+                        </div>
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm"
+                            >
+                                /mixpick & /rankedpick
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Opens a captain draft lobby with mirrored
+                                captains.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge">Host / Staff</span>
+                            </div>
+                        </div>
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm"
+                            >
+                                /sub @old @new
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Hot-swaps an AFK combatant mid-match and moves
+                                the new player to voice.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge">Captains / Staff</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        id="cat-tournaments"
+                        class="cmd-category space-y-3 hidden"
+                    >
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-amber-400 text-sm"
+                            >
+                                /tournament create
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Initializes a mix tournament registration lobby
+                                with automatic bracket management.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge text-amber-400 font-bold"
+                                    >Premium</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        id="cat-competitive"
+                        class="cmd-category space-y-3 hidden"
+                    >
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-amber-400 text-sm"
+                            >
+                                /profile [@member]
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Displays competitive stats, winrate bars, streak
+                                milestones, and server rank.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge">Public</span>
+                            </div>
+                        </div>
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-pink-400 text-sm"
+                            >
+                                /share [theme]
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                💎 Generates and sends a downloadable HD PNG
+                                profile card rendered via Pillow.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge text-pink-300"
+                                    >Premium</span
+                                >
+                            </div>
+                        </div>
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm"
+                            >
+                                /match &lt;id&gt;
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Inspects completed match archive reports by
+                                4-digit ID (#0001).
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge">Public</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cat-economy" class="cmd-category space-y-3 hidden">
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-emerald-400 text-sm"
+                            >
+                                /shop
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Opens cosmetic armory to purchase /share themes
+                                and collectible badges.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge">Public</span>
+                            </div>
+                        </div>
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-emerald-400 text-sm"
+                            >
+                                /daily & /dice
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Claim daily allowance (+50 to +100 coins) or
+                                wager coins in a 1-100 duel.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge">Public</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cat-staff" class="cmd-category space-y-3 hidden">
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-rose-400 text-sm"
+                            >
+                                /warn & /unwarn
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Issue warnings and manage automatic disciplinary
+                                queue timeouts.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge text-rose-400">Admin</span>
+                            </div>
+                        </div>
+                        <div
+                            class="cmd-item grid grid-cols-1 md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center"
+                        >
+                            <div
+                                class="md:col-span-3 font-mono font-bold text-indigo-400 text-sm"
+                            >
+                                /setup & /season
+                            </div>
+                            <div class="md:col-span-6 text-xs text-slate-300">
+                                Launch 5-step configuration wizard or archive
+                                competitive seasons.
+                            </div>
+                            <div class="md:col-span-3 text-right">
+                                <span class="d-badge text-indigo-400"
+                                    >Admin</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="sandbox"
+                class="max-w-7xl mx-auto px-6 py-20 border-t border-white/[0.06]"
+            >
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-4"
+                        >
+                            <i class="fa-solid fa-palette text-[10px]"></i>
+                            Vector Graphics Engine
+                        </div>
+                        <h2
+                            class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-5 leading-tight"
+                        >
+                            Live Profile Card Synthesis (/share)
+                        </h2>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Test visual presets below to inspect how avatars,
+                            ranks, class icons, winrates, and verification
+                            barcodes are dynamically synthesized into a 650x880
+                            PNG asset.
+                        </p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
+                            <button
+                                onclick="switchTheme('developer')"
+                                id="btn-developer"
+                                class="theme-btn active p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-amber-500"
+                            >
+                                👑 Owner Gold
+                            </button>
+                            <button
+                                onclick="switchTheme('default')"
+                                id="btn-default"
+                                class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-zinc-500"
+                            >
+                                🖤 Matte Black
+                            </button>
+                            <button
+                                onclick="switchTheme('blood_gold')"
+                                id="btn-blood_gold"
+                                class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-rose-500"
+                            >
+                                🩸 Blood Gold
+                            </button>
+                            <button
+                                onclick="switchTheme('inferno')"
+                                id="btn-inferno"
+                                class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-orange-500"
+                            >
+                                🔥 Inferno
+                            </button>
+                            <button
+                                onclick="switchTheme('ice_land')"
+                                id="btn-ice_land"
+                                class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-sky-400"
+                            >
+                                ❄️ Ice Land
+                            </button>
+                            <button
+                                onclick="switchTheme('desert_ruins')"
+                                id="btn-desert_ruins"
+                                class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-amber-700"
+                            >
+                                🏜️ Desert Ruins
+                            </button>
+                            <button
+                                onclick="switchTheme('demon_tower')"
+                                id="btn-demon_tower"
+                                class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-purple-500"
+                            >
+                                💀 Demon Tower
+                            </button>
+                            <button
+                                onclick="switchTheme('emerald_luxury')"
+                                id="btn-emerald_luxury"
+                                class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-emerald-500"
+                            >
+                                🟢 Emerald
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 flex justify-center">
+                        <div
+                            id="card-tilt-container"
+                            class="w-full max-w-[420px] transition-transform duration-200 ease-out"
+                        >
+                            <div
+                                id="card-preview"
+                                class="p-6 rounded-3xl border-[3px] space-y-4 text-xs shadow-2xl relative overflow-hidden transition-all duration-300 bg-[#121216] border-[#FBBF24]"
+                            >
+                                <div
+                                    id="card-inner-border"
+                                    class="absolute inset-2 rounded-2xl border-2 border-[#78350F] pointer-events-none"
+                                ></div>
+
+                                <div
+                                    id="card-header"
+                                    class="bg-[#1A1814] border-2 border-[#F59E0B] py-2.5 px-4 rounded-xl text-center"
+                                >
+                                    <h3
+                                        id="card-title"
+                                        class="font-black text-[#FEF08A] text-sm tracking-wider"
+                                    >
+                                        VOLG • PRO COMPETITOR
+                                    </h3>
+                                </div>
+
+                                <div
+                                    id="card-avatar-container"
+                                    class="bg-[#0A0A0E] border-2 border-[#78350F] rounded-xl h-44 flex flex-col items-center justify-center relative overflow-hidden"
+                                >
+                                    <img
+                                        src="logo.jpg"
+                                        alt="Avatar"
+                                        class="w-full h-full object-cover opacity-85"
+                                    />
+                                </div>
+
+                                <div
+                                    id="card-badges"
+                                    class="p-2 rounded-xl flex flex-wrap justify-center gap-1.5 bg-[#0E0E12] border border-white/10"
+                                >
+                                    <span
+                                        class="bg-[#261C08] border border-[#F59E0B] text-[#FEF08A] text-[9px] font-bold px-2 py-0.5 rounded"
+                                        >★ DEVELOPER</span
+                                    >
+                                    <span
+                                        class="bg-[#08231E] border border-[#14B8A6] text-[#CCFBF1] text-[9px] font-bold px-2 py-0.5 rounded"
+                                        >♦ BUG HUNTER</span
+                                    >
+                                    <span
+                                        class="bg-[#181C22] border border-[#CBD5E1] text-[#E2E8F0] text-[9px] font-bold px-2 py-0.5 rounded"
+                                        >✦ BETA TESTER</span
+                                    >
+                                    <span
+                                        class="bg-[#260C0C] border border-[#EF4444] text-[#FEE2E2] text-[9px] font-bold px-2 py-0.5 rounded"
+                                        >■ STAFF</span
+                                    >
+                                </div>
+
+                                <div
+                                    id="card-class-banner"
+                                    class="bg-[#1A1814] border-2 border-[#F59E0B] py-2 px-3 rounded-xl flex justify-between items-center"
+                                >
+                                    <span
+                                        id="card-class-text"
+                                        class="text-[#FEF08A] font-bold"
+                                        >CLASS: BODY (#1 Body)</span
+                                    >
+                                    <div
+                                        id="card-stars"
+                                        class="flex text-[#F59E0B] text-xs"
+                                    >
+                                        ★★★★★
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="bg-[#0E0E12] border-2 border-[#78350F] p-3.5 rounded-xl space-y-2.5"
+                                >
+                                    <div
+                                        class="flex justify-between items-center"
+                                    >
+                                        <span
+                                            class="text-slate-400 text-[10px] font-semibold"
+                                            >RANK & ELO</span
+                                        >
+                                        <div class="text-right">
+                                            <strong
+                                                id="card-elo-text"
+                                                class="text-[#FEF08A] text-sm block"
+                                                >MASTER (2312)</strong
+                                            >
+                                            <span
+                                                class="text-amber-400 text-[10px] font-mono"
+                                                >#1 Server Rank</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div
+                                            class="flex justify-between text-[10px]"
+                                        >
+                                            <span
+                                                class="text-slate-400 font-semibold"
+                                                >WINRATE</span
+                                            >
+                                            <strong
+                                                class="text-emerald-400 font-bold"
+                                                >100%</strong
+                                            >
+                                        </div>
+                                        <div
+                                            class="w-full bg-[#08080A] h-2 rounded-full overflow-hidden p-0.5 border border-white/5"
+                                        >
+                                            <div
+                                                class="bg-emerald-500 h-full rounded-full w-full"
+                                            ></div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex justify-between items-center pt-1"
+                                    >
+                                        <span
+                                            class="text-slate-400 text-[10px] font-semibold"
+                                            >RECORD (W - L)</span
+                                        >
+                                        <strong
+                                            class="text-sky-400 font-mono text-xs"
+                                            >14 W - 0 L</strong
+                                        >
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="pt-2 border-t border-white/10 flex justify-between items-center"
+                                >
+                                    <div
+                                        id="card-barcode"
+                                        class="text-amber-400/80 font-mono text-[8px] tracking-tight"
+                                    >
+                                        <span class="barcode-line w-1"></span>
+                                        <span class="barcode-line w-0.5"></span>
+                                        <span class="barcode-line w-1.5"></span>
+                                        <span class="barcode-line w-0.5"></span>
+                                        <span class="barcode-line w-1"></span>
+                                        <span class="barcode-line w-2"></span>
+                                    </div>
+                                    <div class="text-right">
+                                        <span
+                                            class="text-[9px] font-bold text-white block"
+                                            >AUTHENTICATED DEVELOPER</span
+                                        >
+                                        <span
+                                            class="text-[8px] text-slate-400 font-mono"
+                                            >UID: 752643541074706433</span
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="testimonials"
+                class="max-w-6xl mx-auto px-6 py-20 border-t border-white/[0.06]"
+            >
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span
+                        class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest block mb-2"
+                        >Community Endorsements</span
+                    >
+                    <h2
+                        class="text-3xl sm:text-4xl font-black text-white tracking-tight"
+                    >
+                        Trusted by Leaders & Players
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-2">
+                        See how Metin2 Mix PRO revitalizes competitive PvP
+                        servers.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div
+                        class="glass-panel p-6 sm:p-8 rounded-2xl relative flex flex-col justify-between border-l-4 border-l-orange-500 glass-card-hover shadow-xl"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-11 h-11 bg-gradient-to-tr from-orange-500 to-amber-500 rounded-full flex items-center justify-center font-black text-slate-950 text-sm border border-orange-500/20 shadow-md"
+                                    >
+                                        OY
+                                    </div>
+                                    <div>
+                                        <h4
+                                            class="font-bold text-white text-base leading-none"
+                                        >
+                                            oyz
+                                        </h4>
+                                        <span
+                                            class="text-orange-400 font-bold text-xs mt-1 block"
+                                            >Rop2 Server Administrator</span
+                                        >
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex gap-0.5 text-amber-400 text-xs"
+                                >
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p
+                                class="text-slate-300 text-sm leading-relaxed italic"
+                            >
+                                "The bot created by Volg works perfectly, and
+                                Volg is very prompt in solving any issues
+                                related to the bot he made. I recommend the bot
+                                for fun and entertainment together with
+                                friends."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="glass-panel p-6 sm:p-8 rounded-2xl relative flex flex-col justify-between border-l-4 border-l-pink-500 glass-card-hover shadow-xl"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-11 h-11 bg-gradient-to-tr from-pink-500 to-amber-500 rounded-full flex items-center justify-center font-black text-slate-950 text-sm border border-pink-500/20 shadow-md"
+                                    >
+                                        AN
+                                    </div>
+                                    <div>
+                                        <h4
+                                            class="font-bold text-white text-base leading-none"
+                                        >
+                                            Anonym
+                                        </h4>
+                                        <span
+                                            class="text-purple-400 font-bold text-xs mt-1 block"
+                                            >HammerPVP Discord player</span
+                                        >
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex gap-0.5 text-amber-400 text-xs"
+                                >
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p
+                                class="text-slate-300 text-sm leading-relaxed italic"
+                            >
+                                "Amazing bot, we use it on HammerPVP for like 2
+                                months and it work perfectly. I recommend it."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="pricing"
+                class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]"
+            >
+                <div class="text-center max-w-xl mx-auto mb-14">
+                    <span
+                        class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest block mb-2"
+                        >Transparent Licensing</span
+                    >
+                    <h2
+                        class="text-3xl sm:text-4xl font-black text-white tracking-tight"
+                    >
+                        Deploy Instantly
+                    </h2>
+                    <p class="text-slate-400 text-sm mt-1">
+                        Instant bot authorization, high-availability cloud
+                        infrastructure, and 24/7 technical hotline.
                     </p>
 
-                    <!-- Theme selection buttons matching profile_card.py -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
-                        <button onclick="switchTheme('developer')" id="btn-developer" class="theme-btn active p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-amber-500">
-                            👑 Owner Gold
-                        </button>
-                        <button onclick="switchTheme('default')" id="btn-default" class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-zinc-500">
-                            🖤 Matte Black
-                        </button>
-                        <button onclick="switchTheme('blood_gold')" id="btn-blood_gold" class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-rose-500">
-                            🩸 Blood Gold
-                        </button>
-                        <button onclick="switchTheme('inferno')" id="btn-inferno" class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-orange-500">
-                            🔥 Inferno
-                        </button>
-                        <button onclick="switchTheme('ice_land')" id="btn-ice_land" class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-sky-400">
-                            ❄️ Ice Land
-                        </button>
-                        <button onclick="switchTheme('desert_ruins')" id="btn-desert_ruins" class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-amber-700">
-                            🏜️ Desert Ruins
-                        </button>
-                        <button onclick="switchTheme('demon_tower')" id="btn-demon_tower" class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-purple-500">
-                            💀 Demon Tower
-                        </button>
-                        <button onclick="switchTheme('emerald_luxury')" id="btn-emerald_luxury" class="theme-btn p-2.5 rounded-xl border border-white/10 bg-white/5 text-xs font-bold text-left transition hover:border-emerald-500">
-                            🟢 Emerald Luxury
-                        </button>
-                    </div>
-
-                    <div class="space-y-3 text-xs text-slate-300">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-check text-indigo-400"></i> No image distortion (centered dynamic cropping).
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-check text-indigo-400"></i> Universal vector glyphs (no missing font boxes).
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-check text-indigo-400"></i> Instant downloadable PNG generation in Discord channels.
-                        </div>
+                    <div
+                        class="flex flex-wrap justify-center items-center gap-2 mt-4 text-xs text-slate-400"
+                    >
+                        <span
+                            class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06]"
+                            ><i
+                                class="fa-brands fa-paypal text-blue-400 mr-1"
+                            ></i>
+                            PayPal</span
+                        >
+                        <span
+                            class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06]"
+                            ><i
+                                class="fa-solid fa-wallet text-orange-400 mr-1"
+                            ></i>
+                            Revolut</span
+                        >
+                        <span
+                            class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06]"
+                            ><i
+                                class="fa-brands fa-bitcoin text-amber-400 mr-1"
+                            ></i>
+                            Crypto (USDT / BTC / SOL)</span
+                        >
                     </div>
                 </div>
 
-                <div class="lg:col-span-6">
-                    <div class="relative glass-card p-6 sm:p-7 rounded-3xl border border-indigo-500/30 neon-glow">
-                        <div id="card-preview" class="p-5 rounded-2xl border-2 space-y-4 text-xs shadow-2xl relative overflow-hidden transition-all duration-300 bg-[#121216] border-[#FBBF24]">
-                            <div id="card-inner-border" class="absolute inset-1.5 rounded-xl border border-[#78350F] pointer-events-none"></div>
-
-                            <div id="card-header" class="bg-[#1A1814] border border-[#F59E0B] py-2.5 px-4 rounded-xl text-center">
-                                <h3 id="card-title" class="font-black text-[#FEF08A] text-sm tracking-wider">VOLG • COMPETITIVE PROFILE</h3>
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto"
+                >
+                    <div
+                        class="glass-panel p-8 rounded-2xl flex flex-col justify-between text-left"
+                    >
+                        <div>
+                            <span
+                                class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider"
+                                >STANDARD TIER</span
+                            >
+                            <h3 class="text-2xl font-black text-white mt-1">
+                                PRO LICENSE
+                            </h3>
+                            <div
+                                class="text-3xl font-black text-white my-4 font-mono"
+                            >
+                                €4.99
+                                <span class="text-xs font-normal text-slate-400"
+                                    >/ month</span
+                                >
                             </div>
 
-                            <div class="bg-[#0A0A0E] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center">
-                                <div id="card-avatar-border" class="w-20 h-20 rounded-xl border-2 border-[#F59E0B] p-1 bg-[#141418] shadow-lg mb-2 overflow-hidden">
-                                    <img src="logo.jpg" alt="Avatar" class="w-full h-full rounded-lg object-cover" loading="lazy" decoding="async">
-                                </div>
-                                <span class="text-[10px] font-mono text-slate-400">UID: 752643541074706433</span>
-                            </div>
-
-                            <div id="card-badges" class="p-2 rounded-xl flex flex-wrap justify-center gap-1.5 bg-[#0E0E12] border border-white/10">
-                                <span class="bg-[#261C08] border border-[#F59E0B] text-[#FEF08A] text-[10px] font-bold px-2 py-0.5 rounded">★ OWNER</span>
-                                <span class="bg-[#08231E] border border-[#14B8A6] text-[#CCFBF1] text-[10px] font-bold px-2 py-0.5 rounded">♦ BUG HUNTER</span>
-                                <span class="bg-[#260C0C] border border-[#EF4444] text-[#FEE2E2] text-[10px] font-bold px-2 py-0.5 rounded">■ STAFF</span>
-                                <span class="bg-[#2A0C22] border border-[#FF73FA] text-[#FFE6FE] text-[10px] font-bold px-2 py-0.5 rounded">▲ BOOSTER</span>
-                            </div>
-
-                            <div id="card-class-banner" class="bg-[#1A1814] border border-[#F59E0B] py-2 px-3 rounded-xl flex justify-between items-center">
-                                <span id="card-class-text" class="text-[#FEF08A] font-bold">CLASS: WARRIOR (#1 Warrior)</span>
-                                <div id="card-stars" class="flex text-[#F59E0B] text-xs">★★★★★</div>
-                            </div>
-
-                            <div class="bg-[#0E0E12] border border-white/10 p-3.5 rounded-xl grid grid-cols-2 gap-3">
-                                <div>
-                                    <span class="text-slate-400 block text-[10px]">RANK & ELO</span>
-                                    <strong id="card-elo-text" class="text-[#FEF08A] text-sm">MASTER (2312)</strong>
-                                    <span class="text-amber-400 text-[10px] block mt-0.5">#1 Server Rank</span>
-                                </div>
-                                <div class="text-right">
-                                    <span class="text-slate-400 block text-[10px]">WINRATE</span>
-                                    <strong class="text-emerald-400 text-sm">100%</strong>
-                                    <span class="text-blue-300 text-[10px] block mt-0.5">14W - 0L Record</span>
-                                </div>
-                            </div>
+                            <ul class="text-slate-300 text-xs space-y-3 mb-8">
+                                <li class="flex items-center gap-2.5">
+                                    <i
+                                        class="fa-solid fa-check text-indigo-400"
+                                    ></i>
+                                    Full automated custom ranked queues
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i
+                                        class="fa-solid fa-check text-indigo-400"
+                                    ></i>
+                                    Esports-grade Elo rating engine & mirrored
+                                    rosters
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i
+                                        class="fa-solid fa-check text-indigo-400"
+                                    ></i>
+                                    Live synchronized standings leaderboard
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i
+                                        class="fa-solid fa-check text-indigo-400"
+                                    ></i>
+                                    Match archives inspection (<code
+                                        class="d-badge"
+                                        >/match</code
+                                    >)
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i
+                                        class="fa-solid fa-check text-indigo-400"
+                                    ></i>
+                                    Player hot-swapping (<code class="d-badge"
+                                        >/sub</code
+                                    >) & auto-jail penalties
+                                </li>
+                            </ul>
                         </div>
+                        <a
+                            href="https://discord.gg/emgX63dqFc"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-white font-bold py-3.5 rounded-xl text-xs text-center transition"
+                        >
+                            Order Pro License
+                        </a>
+                    </div>
 
-                        <div class="mt-4 flex justify-between items-center text-[11px] text-slate-400 px-1">
-                            <span>Active Preset: <strong id="current-theme-label" class="text-amber-400 font-mono">OWNER GOLD</strong></span>
-                            <span class="text-emerald-400 font-semibold font-mono">/share Ready</span>
+                    <div
+                        class="glass-panel p-8 rounded-2xl flex flex-col justify-between text-left relative ring-1 ring-indigo-500/50 shadow-2xl"
+                    >
+                        <div
+                            class="absolute -top-3 right-6 bg-gradient-to-r from-indigo-500 to-pink-500 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md"
+                        >
+                            MOST POPULAR
                         </div>
+                        <div>
+                            <span
+                                class="text-xs font-mono font-bold text-pink-400 uppercase tracking-wider"
+                                >COMPLETE SUITE</span
+                            >
+                            <h3 class="text-2xl font-black text-white mt-1">
+                                PREMIUM LICENSE
+                            </h3>
+                            <div
+                                class="text-3xl font-black text-white my-4 font-mono"
+                            >
+                                €8.99
+                                <span class="text-xs font-normal text-slate-400"
+                                    >/ month</span
+                                >
+                            </div>
+
+                            <ul
+                                class="text-slate-200 text-xs space-y-3 mb-8 font-medium"
+                            >
+                                <li
+                                    class="flex items-center gap-2.5 text-white font-bold"
+                                >
+                                    <i
+                                        class="fa-solid fa-star text-pink-400"
+                                    ></i>
+                                    Everything included in Pro License
+                                </li>
+                                <li
+                                    class="flex items-center gap-2.5 text-amber-300 font-bold"
+                                >
+                                    <i
+                                        class="fa-solid fa-trophy text-amber-400"
+                                    ></i>
+                                    Mix Tournaments engine with auto-balancing
+                                </li>
+                                <li
+                                    class="flex items-center gap-2.5 text-pink-300"
+                                >
+                                    <i
+                                        class="fa-solid fa-image text-pink-400"
+                                    ></i>
+                                    Live HD vector card generation (<code
+                                        class="d-badge"
+                                        >/share</code
+                                    >)
+                                </li>
+                                <li
+                                    class="flex items-center gap-2.5 text-emerald-300"
+                                >
+                                    <i
+                                        class="fa-solid fa-store text-emerald-400"
+                                    ></i>
+                                    Arena cosmetic armory & all theme suites
+                                </li>
+                                <li
+                                    class="flex items-center gap-2.5 text-pink-300"
+                                >
+                                    <i
+                                        class="fa-solid fa-mask text-pink-400"
+                                    ></i>
+                                    Saboteur Impostor mode (<code
+                                        class="d-badge"
+                                        >/impostor</code
+                                    >)
+                                </li>
+                                <li
+                                    class="flex items-center gap-2.5 text-pink-300"
+                                >
+                                    <i
+                                        class="fa-solid fa-dice text-pink-400"
+                                    ></i>
+                                    Mystery Class Arena (<code class="d-badge"
+                                        >/chaos</code
+                                    >)
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i
+                                        class="fa-solid fa-check text-indigo-400"
+                                    ></i>
+                                    Priority cloud execution & 24/7 technical
+                                    hotline
+                                </li>
+                            </ul>
+                        </div>
+                        <a
+                            href="https://discord.gg/emgX63dqFc"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-90 text-white font-bold py-3.5 rounded-xl text-xs text-center transition shadow-lg shadow-indigo-900/40"
+                        >
+                            Order Premium License
+                        </a>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Pricing Section -->
-        <section id="pricing" class="max-w-5xl mx-auto px-6 py-20 border-t border-white/[0.06]">
-            <div class="text-center max-w-xl mx-auto mb-14">
-                <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest block mb-2">Flexible Licensing</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">Simple Node Licensing</h2>
-                <p class="text-slate-400 text-sm mt-1">Instant bot authorization, 99.99% cloud uptime, and continuous updates.</p>
-
-                <div class="flex flex-wrap justify-center items-center gap-2 mt-4 text-xs text-slate-400">
-                    <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06]"><i class="fa-brands fa-paypal text-blue-400 mr-1"></i> PayPal</span>
-                    <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06]"><i class="fa-solid fa-wallet text-orange-400 mr-1"></i> Revolut</span>
-                    <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06]"><i class="fa-brands fa-bitcoin text-amber-400 mr-1"></i> Crypto (USDT / BTC / ETH / SOL)</span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto">
-                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between text-left">
-                    <div>
-                        <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider">STANDARD TIER</span>
-                        <h3 class="text-2xl font-black text-white mt-1">PRO LICENSE</h3>
-                        <div class="text-3xl font-black text-white my-4 font-mono">€4.99 <span class="text-xs font-normal text-slate-400">/ month</span></div>
-
-                        <ul class="text-slate-300 text-xs space-y-3 mb-8">
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Full automated custom ranked queues (any size)</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Esports-grade Elo rating engine & balanced matchmaking</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Permanent live sync standings leaderboard</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Match archives inspection (<code class="d-badge">/match &lt;id&gt;</code>)</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Player hot-swapping (<code class="d-badge">/sub</code>) & auto-jail penalties</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Seasonal transitions with soft MMR reset (<code class="d-badge">/season</code>)</li>
-                        </ul>
-                    </div>
-
-                    <a href="https://discord.gg/emgX63dqFc" target="_blank" class="w-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-white font-bold py-3 rounded-xl text-xs text-center transition">
-                        Order Pro License
-                    </a>
+            <section
+                class="max-w-4xl mx-auto px-6 pb-20 border-t border-white/[0.06] pt-16"
+            >
+                <div class="text-center mb-10">
+                    <span
+                        class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest block mb-2"
+                        >Support & FAQ</span
+                    >
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">
+                        Frequently Asked Questions
+                    </h2>
                 </div>
 
-                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between text-left relative ring-1 ring-indigo-500/50 shadow-2xl">
-                    <div class="absolute -top-3 right-6 bg-gradient-to-r from-indigo-500 to-pink-500 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                        FULL SUITE
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono font-bold text-pink-400 uppercase tracking-wider">ALL-INCLUSIVE</span>
-                        <h3 class="text-2xl font-black text-white mt-1">PREMIUM LICENSE</h3>
-                        <div class="text-3xl font-black text-white my-4 font-mono">€8.99 <span class="text-xs font-normal text-slate-400">/ month</span></div>
-
-                        <ul class="text-slate-200 text-xs space-y-3 mb-8 font-medium">
-                            <li class="flex items-center gap-2.5 text-white font-bold"><i class="fa-solid fa-star text-pink-400"></i> Everything included in Pro License</li>
-                            <li class="flex items-center gap-2.5 text-pink-300"><i class="fa-solid fa-image text-pink-400"></i> Pillow-rendered profile card generation (<code class="d-badge">/share</code>)</li>
-                            <li class="flex items-center gap-2.5 text-emerald-300"><i class="fa-solid fa-store text-emerald-400"></i> Arena cosmetic armory & all theme suites</li>
-                            <li class="flex items-center gap-2.5 text-pink-300"><i class="fa-solid fa-mask text-pink-400"></i> Saboteur Impostor mode (<code class="d-badge">/impostor</code>)</li>
-                            <li class="flex items-center gap-2.5 text-pink-300"><i class="fa-solid fa-dice text-pink-400"></i> Mystery Class Arena (<code class="d-badge">/chaos</code>)</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-indigo-400"></i> Priority cloud execution & 24/7 technical hotline</li>
-                        </ul>
-                    </div>
-
-                    <a href="https://discord.gg/emgX63dqFc" target="_blank" class="w-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-90 text-white font-bold py-3.5 rounded-xl text-xs text-center transition shadow-lg shadow-indigo-900/40">
-                        Order Premium License
-                    </a>
+                <div class="space-y-3">
+                    <details
+                        class="glass-panel p-4 rounded-xl group cursor-pointer"
+                    >
+                        <summary
+                            class="font-bold text-sm text-white flex justify-between items-center list-none"
+                        >
+                            How fast is the bot setup on our Discord?
+                            <i
+                                class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"
+                            ></i>
+                        </summary>
+                        <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                            Less than 2 minutes. Once invited, our
+                            <code class="d-badge">/setup</code> interactive
+                            wizard guides you through channel linking, role
+                            assignment, and automatic hierarchy reordering.
+                        </p>
+                    </details>
+                    <details
+                        class="glass-panel p-4 rounded-xl group cursor-pointer"
+                    >
+                        <summary
+                            class="font-bold text-sm text-white flex justify-between items-center list-none"
+                        >
+                            Can we customize the team sizes and class limits?
+                            <i
+                                class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"
+                            ></i>
+                        </summary>
+                        <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                            Yes! You can configure everything from 2v2 to 12v12
+                            queues and choose exactly how many slots each class
+                            receives per team.
+                        </p>
+                    </details>
                 </div>
-            </div>
-        </section>
+            </section>
+        </main>
 
-        <!-- Affiliate Section -->
-        <section class="max-w-5xl mx-auto px-6 pb-20">
-            <div class="glass-card p-6 sm:p-8 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-6">
-                <div>
-                    <span class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider">AFFILIATE REWARDS</span>
-                    <h3 class="text-xl font-bold text-white mt-1">Earn €10.00 cash per server recommendation</h3>
-                    <p class="text-slate-400 text-xs mt-1 max-w-xl">Recommend Metin2 Mix PRO to private server administrators. Receive instant PayPal payment per confirmed setup.</p>
-                </div>
-                <a href="https://discord.gg/emgX63dqFc" target="_blank" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs whitespace-nowrap transition shadow-lg shadow-amber-950/20">
-                    Open Affiliate Ticket
-                </a>
-            </div>
-        </section>
-    </main>
+        <footer
+            class="py-8 text-center text-xs text-slate-600 border-t border-white/[0.06] max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-3"
+        >
+            <div>&copy; 2026 Metin2 Mix PRO. All rights reserved.</div>
+            <div>Not affiliated with Gameforge 4D GmbH or Webzen Inc.</div>
+        </footer>
 
-    <footer class="py-8 text-center text-xs text-slate-600 border-t border-white/[0.06] max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-        <div>&copy; 2026 Metin2 Mix PRO. All rights reserved.</div>
-        <div>Not affiliated with Gameforge 4D GmbH or Webzen Inc.</div>
-    </footer>
+        <script>
+            const THEMES_PREVIEWS = {
+                developer: {
+                    label: "OWNER GOLD",
+                    labelColor: "text-amber-400",
+                    cardBg: "rgba(18, 18, 22, 0.96)",
+                    cardBorder: "#fbbf24",
+                    innerBorder: "#78350f",
+                    headerBg: "rgb(26, 24, 20)",
+                    headerBorder: "#f59e0b",
+                    accentColor: "#fef08a",
+                    avatarBorder: "#f59e0b",
+                    barcodeColor: "text-amber-400/80",
+                },
+                default: {
+                    label: "MATTE BLACK",
+                    labelColor: "text-zinc-400",
+                    cardBg: "rgba(15, 15, 18, 0.96)",
+                    cardBorder: "#27272a",
+                    innerBorder: "#18181b",
+                    headerBg: "rgb(20, 20, 25)",
+                    headerBorder: "#3f3f46",
+                    accentColor: "#f4f4f5",
+                    avatarBorder: "#3f3f46",
+                    barcodeColor: "text-zinc-400/80",
+                },
+                blood_gold: {
+                    label: "BLOOD GOLD",
+                    labelColor: "text-rose-500",
+                    cardBg: "rgba(30, 10, 10, 0.90)",
+                    cardBorder: "#e11d48",
+                    innerBorder: "#881337",
+                    headerBg: "rgb(45, 12, 12)",
+                    headerBorder: "#f43f5e",
+                    accentColor: "#fbbf24",
+                    avatarBorder: "#f43f5e",
+                    barcodeColor: "text-rose-400/80",
+                },
+                desert_ruins: {
+                    label: "DESERT RUINS",
+                    labelColor: "text-amber-600",
+                    cardBg: "rgba(38, 22, 14, 0.96)",
+                    cardBorder: "#b45309",
+                    innerBorder: "#78350f",
+                    headerBg: "rgb(50, 28, 16)",
+                    headerBorder: "#d97706",
+                    accentColor: "#fed7aa",
+                    avatarBorder: "#d97706",
+                    barcodeColor: "text-amber-600/80",
+                },
+                emerald_luxury: {
+                    label: "EMERALD LUXURY",
+                    labelColor: "text-emerald-400",
+                    cardBg: "rgba(10, 32, 24, 0.90)",
+                    cardBorder: "#10b981",
+                    innerBorder: "#064e3b",
+                    headerBg: "rgb(15, 48, 36)",
+                    headerBorder: "#34d399",
+                    accentColor: "#10b981",
+                    avatarBorder: "#34d399",
+                    barcodeColor: "text-emerald-400/80",
+                },
+                demon_tower: {
+                    label: "DEMON TOWER",
+                    labelColor: "text-purple-400",
+                    cardBg: "rgba(22, 10, 36, 0.92)",
+                    cardBorder: "#c026d3",
+                    innerBorder: "#581c87",
+                    headerBg: "rgb(35, 12, 55)",
+                    headerBorder: "#d946ef",
+                    accentColor: "#e879f9",
+                    avatarBorder: "#d946ef",
+                    barcodeColor: "text-purple-400/80",
+                },
+                ice_land: {
+                    label: "ICE LAND",
+                    labelColor: "text-sky-300",
+                    cardBg: "rgba(20, 36, 60, 0.96)",
+                    cardBorder: "#7dd3fc",
+                    innerBorder: "#0284c7",
+                    headerBg: "rgb(25, 48, 80)",
+                    headerBorder: "#bae6fd",
+                    accentColor: "#e0f2fe",
+                    avatarBorder: "#bae6fd",
+                    barcodeColor: "text-sky-300/80",
+                },
+                inferno: {
+                    label: "INFERNO",
+                    labelColor: "text-orange-500",
+                    cardBg: "rgba(40, 14, 8, 0.92)",
+                    cardBorder: "#ea580c",
+                    innerBorder: "#7c2d12",
+                    headerBg: "rgb(60, 20, 10)",
+                    headerBorder: "#f97316",
+                    accentColor: "#fdba74",
+                    avatarBorder: "#f97316",
+                    barcodeColor: "text-orange-400/80",
+                },
+            };
 
-    <script>
-        const THEMES_PREVIEWS = {
-            developer: {
-                label: 'OWNER GOLD',
-                labelColor: 'text-amber-400',
-                cardBg: 'rgba(18, 18, 22, 0.96)',
-                cardBorder: '#fbbf24',
-                innerBorder: '#78350f',
-                headerBg: 'rgb(26, 24, 20)',
-                headerBorder: '#f59e0b',
-                accentColor: '#fef08a',
-                avatarBorder: '#f59e0b'
-            },
-            default: {
-                label: 'MATTE BLACK',
-                labelColor: 'text-zinc-400',
-                cardBg: 'rgba(15, 15, 18, 0.96)',
-                cardBorder: '#27272a',
-                innerBorder: '#18181b',
-                headerBg: 'rgb(20, 20, 25)',
-                headerBorder: '#3f3f46',
-                accentColor: '#f4f4f5',
-                avatarBorder: '#3f3f46'
-            },
-            blood_gold: {
-                label: 'BLOOD GOLD',
-                labelColor: 'text-rose-500',
-                cardBg: 'rgba(30, 10, 10, 0.90)',
-                cardBorder: '#e11d48',
-                innerBorder: '#881337',
-                headerBg: 'rgb(45, 12, 12)',
-                headerBorder: '#f43f5e',
-                accentColor: '#fbbf24',
-                avatarBorder: '#f43f5e'
-            },
-            desert_ruins: {
-                label: 'DESERT RUINS',
-                labelColor: 'text-amber-600',
-                cardBg: 'rgba(38, 22, 14, 0.96)',
-                cardBorder: '#b45309',
-                innerBorder: '#78350f',
-                headerBg: 'rgb(50, 28, 16)',
-                headerBorder: '#d97706',
-                accentColor: '#fed7aa',
-                avatarBorder: '#d97706'
-            },
-            emerald_luxury: {
-                label: 'EMERALD LUXURY',
-                labelColor: 'text-emerald-400',
-                cardBg: 'rgba(10, 32, 24, 0.90)',
-                cardBorder: '#10b981',
-                innerBorder: '#064e3b',
-                headerBg: 'rgb(15, 48, 36)',
-                headerBorder: '#34d399',
-                accentColor: '#10b981',
-                avatarBorder: '#34d399'
-            },
-            demon_tower: {
-                label: 'DEMON TOWER',
-                labelColor: 'text-purple-400',
-                cardBg: 'rgba(22, 10, 36, 0.92)',
-                cardBorder: '#c026d3',
-                innerBorder: '#581c87',
-                headerBg: 'rgb(35, 12, 55)',
-                headerBorder: '#d946ef',
-                accentColor: '#e879f9',
-                avatarBorder: '#d946ef'
-            },
-            ice_land: {
-                label: 'ICE LAND',
-                labelColor: 'text-sky-300',
-                cardBg: 'rgba(20, 36, 60, 0.96)',
-                cardBorder: '#7dd3fc',
-                innerBorder: '#0284c7',
-                headerBg: 'rgb(25, 48, 80)',
-                headerBorder: '#bae6fd',
-                accentColor: '#e0f2fe',
-                avatarBorder: '#bae6fd'
-            },
-            inferno: {
-                label: 'INFERNO',
-                labelColor: 'text-orange-500',
-                cardBg: 'rgba(40, 14, 8, 0.92)',
-                cardBorder: '#ea580c',
-                innerBorder: '#7c2d12',
-                headerBg: 'rgb(60, 20, 10)',
-                headerBorder: '#f97316',
-                accentColor: '#fdba74',
-                avatarBorder: '#f97316'
+            function switchTheme(themeKey) {
+                const data = THEMES_PREVIEWS[themeKey];
+                if (!data) return;
+
+                document
+                    .querySelectorAll(".theme-btn")
+                    .forEach((btn) => btn.classList.remove("active"));
+                const activeBtn = document.getElementById("btn-" + themeKey);
+                if (activeBtn) activeBtn.classList.add("active");
+
+                const card = document.getElementById("card-preview");
+                card.style.backgroundColor = data.cardBg;
+                card.style.borderColor = data.cardBorder;
+
+                document.getElementById("card-inner-border").style.borderColor =
+                    data.innerBorder;
+
+                const header = document.getElementById("card-header");
+                header.style.backgroundColor = data.headerBg;
+                header.style.borderColor = data.headerBorder;
+
+                const title = document.getElementById("card-title");
+                title.style.color = data.accentColor;
+
+                const classBanner =
+                    document.getElementById("card-class-banner");
+                classBanner.style.backgroundColor = data.headerBg;
+                classBanner.style.borderColor = data.headerBorder;
+
+                document.getElementById("card-class-text").style.color =
+                    data.accentColor;
+                document.getElementById("card-elo-text").style.color =
+                    data.accentColor;
+
+                const barcode = document.getElementById("card-barcode");
+                if (barcode) barcode.className = data.barcodeColor;
             }
-        };
 
-        function switchTheme(themeKey) {
-            const data = THEMES_PREVIEWS[themeKey];
-            if (!data) return;
+            function showCmdCategory(cat) {
+                document
+                    .querySelectorAll(".cmd-tab")
+                    .forEach((t) => t.classList.remove("active"));
+                const tab = document.getElementById("tab-" + cat);
+                if (tab) tab.classList.add("active");
 
-            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
-            const activeBtn = document.getElementById('btn-' + themeKey);
-            if (activeBtn) activeBtn.classList.add('active');
-
-            const card = document.getElementById('card-preview');
-            card.style.backgroundColor = data.cardBg;
-            card.style.borderColor = data.cardBorder;
-
-            document.getElementById('card-inner-border').style.borderColor = data.innerBorder;
-
-            const header = document.getElementById('card-header');
-            header.style.backgroundColor = data.headerBg;
-            header.style.borderColor = data.headerBorder;
-
-            const title = document.getElementById('card-title');
-            title.style.color = data.accentColor;
-
-            const classBanner = document.getElementById('card-class-banner');
-            classBanner.style.backgroundColor = data.headerBg;
-            classBanner.style.borderColor = data.headerBorder;
-
-            document.getElementById('card-class-text').style.color = data.accentColor;
-            document.getElementById('card-elo-text').style.color = data.accentColor;
-            document.getElementById('card-avatar-border').style.borderColor = data.avatarBorder;
-
-            const label = document.getElementById('current-theme-label');
-            label.textContent = data.label;
-            label.className = 'font-mono ' + data.labelColor;
-        }
-
-        function showCmdCategory(cat) {
-            document.querySelectorAll('.cmd-tab').forEach(t => t.classList.remove('active'));
-            const tab = document.getElementById('tab-' + cat);
-            if (tab) tab.classList.add('active');
-
-            document.querySelectorAll('.cmd-category').forEach(c => c.classList.add('hidden'));
-            const categoryEl = document.getElementById('cat-' + cat);
-            if (categoryEl) categoryEl.classList.remove('hidden');
-        }
-
-        function filterCommands() {
-            const query = document.getElementById('cmd-search').value.toLowerCase().trim();
-            const items = document.querySelectorAll('.cmd-item');
-
-            if (!query) {
-                const activeTab = document.querySelector('.cmd-tab.active');
-                const cat = activeTab ? activeTab.id.replace('tab-', '') : 'matchmaking';
-                showCmdCategory(cat);
-                items.forEach(el => el.classList.remove('hidden'));
-                return;
+                document
+                    .querySelectorAll(".cmd-category")
+                    .forEach((c) => c.classList.add("hidden"));
+                const categoryEl = document.getElementById("cat-" + cat);
+                if (categoryEl) categoryEl.classList.remove("hidden");
             }
 
-            document.querySelectorAll('.cmd-category').forEach(c => c.classList.remove('hidden'));
+            function filterCommands() {
+                const query = document
+                    .getElementById("cmd-search")
+                    .value.toLowerCase()
+                    .trim();
+                const items = document.querySelectorAll(".cmd-item");
 
-            items.forEach(el => {
-                const text = el.textContent.toLowerCase();
-                if (text.includes(query)) {
-                    el.classList.remove('hidden');
-                } else {
-                    el.classList.add('hidden');
+                if (!query) {
+                    const activeTab = document.querySelector(".cmd-tab.active");
+                    const cat = activeTab
+                        ? activeTab.id.replace("tab-", "")
+                        : "matchmaking";
+                    showCmdCategory(cat);
+                    items.forEach((el) => el.classList.remove("hidden"));
+                    return;
                 }
-            });
-        }
 
-        function copyDiscordLink() {
-            const link = 'https://discord.gg/emgX63dqFc';
-            navigator.clipboard.writeText(link).then(() => {
-                const textEl = document.getElementById('copy-btn-text');
-                textEl.textContent = 'Copied!';
-                setTimeout(() => {
-                    textEl.textContent = 'Copy Discord';
-                }, 2000);
-            });
-        }
+                document
+                    .querySelectorAll(".cmd-category")
+                    .forEach((c) => c.classList.remove("hidden"));
+                items.forEach((el) => {
+                    const text = el.textContent.toLowerCase();
+                    el.classList.toggle("hidden", !text.includes(query));
+                });
+            }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            switchTheme('developer');
-        });
-    </script>
-</body>
+            function copyDiscordLink() {
+                const link = "https://discord.gg/emgX63dqFc";
+                navigator.clipboard.writeText(link).then(() => {
+                    const textEl = document.getElementById("copy-btn-text");
+                    textEl.textContent = "Copied!";
+                    setTimeout(() => {
+                        textEl.textContent = "Copy Discord";
+                    }, 2000);
+                });
+            }
+
+            function pickWinner(matchId, team) {
+                if (matchId === 1) {
+                    const winnerName =
+                        team === "A"
+                            ? "🔵 Team A (1320 MMR)"
+                            : "🔴 Team B (1315 MMR)";
+                    document.getElementById("m1-status-a").textContent =
+                        team === "A" ? "WINNER (1)" : "ELIMINATED (0)";
+                    document.getElementById("m1-status-b").textContent =
+                        team === "B" ? "WINNER (1)" : "ELIMINATED (0)";
+                    document.getElementById("m1-status-a").className =
+                        team === "A"
+                            ? "d-badge text-emerald-400 font-bold"
+                            : "d-badge text-slate-500";
+                    document.getElementById("m1-status-b").className =
+                        team === "B"
+                            ? "d-badge text-emerald-400 font-bold"
+                            : "d-badge text-slate-500";
+
+                    document.getElementById("final-t1-name").textContent =
+                        winnerName;
+                    document.getElementById("final-t1-name").className =
+                        "text-white font-bold";
+                    document.getElementById("final-status-badge").textContent =
+                        "READY FOR GRAND FINAL";
+                    document.getElementById("final-status-badge").className =
+                        "d-badge text-emerald-400";
+                }
+            }
+
+            function resetBracketDemo() {
+                document.getElementById("m1-status-a").textContent =
+                    "Click to Win";
+                document.getElementById("m1-status-b").textContent =
+                    "Click to Win";
+                document.getElementById("m1-status-a").className =
+                    "d-badge text-slate-300";
+                document.getElementById("m1-status-b").className =
+                    "d-badge text-slate-300";
+                document.getElementById("final-t1-name").textContent =
+                    "Team A / B";
+                document.getElementById("final-t1-name").className =
+                    "text-slate-400";
+                document.getElementById("final-status-badge").textContent =
+                    "WAITING FOR SEMI";
+                document.getElementById("final-status-badge").className =
+                    "d-badge text-amber-300";
+            }
+
+            const tiltContainer = document.getElementById(
+                "card-tilt-container",
+            );
+            if (tiltContainer) {
+                tiltContainer.addEventListener("mousemove", (e) => {
+                    const rect = tiltContainer.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    tiltContainer.style.transform = `perspective(1000px) rotateY(${x * 0.035}deg) rotateX(${-y * 0.035}deg)`;
+                });
+                tiltContainer.addEventListener("mouseleave", () => {
+                    tiltContainer.style.transform =
+                        "perspective(1000px) rotateY(0deg) rotateX(0deg)";
+                });
+            }
+
+            window.addEventListener("DOMContentLoaded", () => {
+                switchTheme("developer");
+            });
+        </script>
+    </body>
 </html>
