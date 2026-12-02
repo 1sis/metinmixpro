@@ -130,7 +130,7 @@
                 </span>
             </h1>
             <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base mb-10 leading-relaxed">
-                The ultimate Metin2 clan war engine on Discord: All-in-One interactive management panel, automated scheduled matchmaking, win streak bounties, live HD brackets, custom emblems, and 100% non-blocking async rendering.
+                The ultimate Metin2 clan war engine on Discord: All-in-One interactive management panel, automated scheduled matchmaking, win streak bounties, live HD brackets, and custom emblems.
             </p>
         </section>
 
@@ -145,7 +145,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-white mb-2">All-in-One Guild Panel (<code class="text-cyan-300 font-mono text-sm">/guild_panel</code>)</h3>
                         <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                            Zero commands to memorize for leaders and officers! A single interactive hub to invite players, promote up to 2 Officers, kick members, transfer leadership, switch card themes, or reset custom logos.
+                            Zero commands to memorize for leaders and officers! A single interactive hub to invite players, promote up to 2 Officers, kick members, transfer leadership, switch card themes, or set custom logos.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-white/[0.06] text-xs text-cyan-400 font-mono">
@@ -221,15 +221,15 @@
                 <div class="glass-panel glass-card-hover p-7 rounded-2xl flex flex-col justify-between">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 mb-5 text-lg">
-                            <i class="fa-solid fa-bolt"></i>
+                            <i class="fa-solid fa-shield-cat"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Async Engine &amp; Auto-Cleanup</h3>
+                        <h3 class="text-lg font-bold text-white mb-2">Head-to-Head &amp; Auto-Cleanup</h3>
                         <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                            100% non-blocking Pillow generation via <code class="d-badge">asyncio.to_thread</code> with SQLite WAL mode. Background watchdog automatically purges abandoned war voice rooms after 30 minutes.
+                            Check historical rivalries using <code class="d-badge">/h2h</code>. An automated background manager cleans up empty or abandoned war voice rooms after 30 minutes of inactivity.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-white/[0.06] text-xs text-sky-400 font-mono">
-                        SQLite WAL &amp; Watchdog Loop
+                        /h2h &amp; Automatic Voice Cleanup
                     </div>
                 </div>
             </div>
@@ -241,7 +241,7 @@
                 <div class="grid lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-5 space-y-5">
                         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono font-bold">
-                            <i class="fa-solid fa-palette"></i> LIVE PILLOW CARD PREVIEW (/stats)
+                            <i class="fa-solid fa-palette"></i> LIVE CARD PREVIEW (/stats)
                         </span>
                         <h2 class="text-3xl font-black text-white leading-tight">
                             Custom Emblem Logos &amp; Unlockable Card Themes
@@ -360,6 +360,11 @@
                         <div class="md:col-span-6 text-xs text-slate-300">Displays active scheduled match routines, next run countdowns, and enables staff to stop any automated match schedule.</div>
                         <div class="md:col-span-3 text-right"><span class="d-badge text-amber-300">Staff / Admin</span></div>
                     </div>
+                    <div class="grid md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
+                        <div class="md:col-span-3 font-mono font-bold text-cyan-400 text-sm">/h2h @GuildA @GuildB</div>
+                        <div class="md:col-span-6 text-xs text-slate-300">Displays head-to-head rivalry history, win/loss breakdown, last match victor, and cumulative Elo differential.</div>
+                        <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
+                    </div>
                 </div>
 
                 <!-- CATEGORY: TOURNAMENTS -->
@@ -399,7 +404,7 @@
                 <div id="gcat-stats" class="gcmd-cat space-y-3 hidden">
                     <div class="grid md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
                         <div class="md:col-span-3 font-mono font-bold text-cyan-400 text-sm">/stats &amp; /leaderboard_card</div>
-                        <div class="md:col-span-6 text-xs text-slate-300">Generates HD Pillow PNG performance cards for individual guilds and the server-wide Top 5 standings banner.</div>
+                        <div class="md:col-span-6 text-xs text-slate-300">Generates HD performance cards for individual guilds and the server-wide Top 5 standings banner.</div>
                         <div class="md:col-span-3 text-right"><span class="d-badge">Public</span></div>
                     </div>
                     <div class="grid md:grid-cols-12 gap-4 p-3 rounded-xl bg-white/[0.02] border border-white/[0.04] items-center">
